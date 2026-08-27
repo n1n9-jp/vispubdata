@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja" class="wa-theme-shoelace wa-palette-shoelace">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IEEE VIS 共著者ネットワーク — vispubdata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ka-f.webawesome.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic&family=Ibarra+Real+Nova:ital,wght@0,400;0,600;0,700;1,400&family=Zen+Antique&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.12.0/styles/layers.css">
+  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.12.0/styles/themes/shoelace.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="spec">
+    <div class="spec-title">
+      <p class="kicker">vispubdata · IEEE VIS 1990–2024</p>
+      <div class="title-row">
+        <h1>共著者ネットワーク</h1>
+        <wa-button-group label="ノードの種類" class="mode-toggle">
+          <wa-button type="button" data-mode="authors" appearance="accent" variant="neutral" size="s">著者</wa-button>
+          <wa-button type="button" data-mode="papers" appearance="outlined" variant="neutral" size="s">論文</wa-button>
+        </wa-button-group>
+      </div>
+    </div>
+
+    <form class="spec-controls" id="controls">
+      <fieldset class="ctrl">
+        <legend>
+          <span>年</span>
+          <span class="ctrl-value" id="year-value">1990 – 2024</span>
+        </legend>
+        <wa-slider
+          id="year-range"
+          range
+          min="1990"
+          max="2024"
+          min-value="1990"
+          max-value="2024"
+          step="1"
+          size="s"
+          with-tooltip
+        ></wa-slider>
+      </fieldset>
+
+      <fieldset class="ctrl venues">
+        <legend>会議</legend>
+        <div class="venues-grid">
+          <wa-checkbox name="venue" value="Vis" checked size="s">Vis</wa-checkbox>
+          <wa-checkbox name="venue" value="InfoVis" checked size="s">InfoVis</wa-checkbox>
+          <wa-checkbox name="venue" value="VAST" checked size="s">VAST</wa-checkbox>
+          <wa-checkbox name="venue" value="SciVis" checked size="s">SciVis</wa-checkbox>
+        </div>
+      </fieldset>
+
+      <fieldset class="ctrl">
+        <legend>
+          <span>論文数の下限</span>
+          <span class="ctrl-value" id="min-papers-value">5</span>
+        </legend>
+        <wa-slider
+          id="min-papers"
+          min="1"
+          max="12"
+          value="5"
+          step="1"
+          size="s"
+          with-tooltip
+        ></wa-slider>
+      </fieldset>
+
+      <fieldset class="ctrl">
+        <legend><span>点の大きさ</span></legend>
+        <wa-button-group label="点の大きさ" class="metric-toggle">
+          <wa-button type="button" data-metric="base" id="metric-base" appearance="accent" variant="neutral" size="s">論文数</wa-button>
+          <wa-button type="button" data-metric="citations" appearance="outlined" variant="neutral" size="s">引用数</wa-button>
+          <wa-button type="button" data-metric="downloads" appearance="outlined" variant="neutral" size="s">DL数</wa-button>
+        </wa-button-group>
+      </fieldset>
+
+      <fieldset class="ctrl">
+        <legend><span id="search-legend">著者</span></legend>
+        <wa-input
+          id="search"
+          type="search"
+          placeholder="名前で探す"
+          size="s"
+          with-clear
+          autocomplete="off"
+        ></wa-input>
+      </fieldset>
+    </form>
+  </header>
+
+  <div id="stage">
+    <div class="crop" aria-hidden="true"></div>
+    <canvas id="chart" aria-label="IEEE VIS 共著者の force-directed ネットワーク"></canvas>
+    <p class="stats" id="stats"></p>
+    <ul class="swatches" aria-label="会議の色">
+      <li data-venue="Vis">Vis</li>
+      <li data-venue="InfoVis">InfoVis</li>
+      <li data-venue="VAST">VAST</li>
+      <li data-venue="SciVis">SciVis</li>
+    </ul>
+    <aside class="plate" id="plate" hidden></aside>
+  </div>
+
+  <footer class="colophon">
+    <p id="colophon-text">点の大きさは期間内の論文数、線は共著した回数。色は著者が最も多く発表した会議。出典: <a href="https://sites.google.com/site/vispubdata/">vispubdata.org</a>（Isenberg et al., IEEE TVCG 2017）。</p>
+  </footer>
+
+  <script type="module" src="https://ka-f.webawesome.com/webawesome@3.12.0/webawesome.loader.js"></script>
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
