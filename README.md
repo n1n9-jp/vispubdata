@@ -79,3 +79,10 @@ vispubdata を利用する場合は、以下を引用してください。
 
 - [D3](https://d3js.org/) v7.9.0 — Copyright 2010–2023 Mike Bostock（ISC License）
 - [Web Awesome](https://webawesome.com/) 3.12.0 — CDN から読み込み
+- [Geist / Geist Mono](https://vercel.com/font) — Vercel（SIL Open Font License 1.1）。Google Fonts から読み込み
+
+## デザイン
+
+見た目は Vercel のデザインシステムに揃えています。色トークン（`#171717` / `#4d4d4d` / `#888888` / `#ebebeb` / `#fafafa` / リンク `#0070f3`）は [DesignMD の Vercel ページ](https://www.designmd.co/d/vercel)の light テーマを、角丸 6px（`--geist-radius`）と書体・コントロールの寸法は vercel.com の実測値を採用しました。
+
+会議の4色は白地に合わせ、色相を保ったまま背景 `#fafafa` に対するコントラスト比が 4.5:1 で揃うよう明度を調整しています（`#5672b6` / `#c34f1d` / `#907013` / `#0f8087`）。

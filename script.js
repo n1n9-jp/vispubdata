@@ -1,12 +1,12 @@
 const VENUE_COLOR = {
-  Vis: "#2c3d66",
-  InfoVis: "#c24e1d",
-  VAST: "#8a6b12",
-  SciVis: "#0e7c82"
+  Vis: "#5672b6",
+  InfoVis: "#c34f1d",
+  VAST: "#907013",
+  SciVis: "#0f8087"
 };
 
-const INK = "#1e2a26";
-const FILM = "#c5d0cc";
+const INK = "#171717";
+const CANVAS = "#fafafa";
 
 const stage = document.getElementById("stage");
 const canvas = document.getElementById("chart");
@@ -314,7 +314,7 @@ function draw() {
     ctx.moveTo(l.source.x, l.source.y);
     ctx.lineTo(l.target.x, l.target.y);
     ctx.strokeStyle = INK;
-    ctx.globalAlpha = dim ? 0.035 : hot ? 0.55 : 0.12;
+    ctx.globalAlpha = dim ? 0.03 : hot ? 0.44 : 0.1;
     ctx.lineWidth = (hot ? 1.1 : 0.7) * Math.sqrt(l.weight) / transform.k;
     ctx.stroke();
   });
@@ -328,7 +328,7 @@ function draw() {
     ctx.fillStyle = VENUE_COLOR[d.venue] || INK;
     ctx.globalAlpha = hot ? 0.95 : 0.12;
     ctx.fill();
-    ctx.globalAlpha = hot ? 0.9 : 0.18;
+    ctx.globalAlpha = hot ? 0.7 : 0.14;
     ctx.lineWidth = 0.8 / transform.k;
     ctx.strokeStyle = INK;
     ctx.stroke();
@@ -353,13 +353,13 @@ function draw() {
     .slice(0, cap + 4);
 
   ctx.save();
-  ctx.font = "600 13px 'Ibarra Real Nova', serif";
+  ctx.font = "500 12px Geist, -apple-system, 'Hiragino Sans', sans-serif";
   ctx.textBaseline = "middle";
   labeled.forEach((d) => {
     const x = d.x * transform.k + transform.x + d.r * transform.k + 5;
     const y = d.y * transform.k + transform.y;
     ctx.lineWidth = 4;
-    ctx.strokeStyle = FILM;
+    ctx.strokeStyle = CANVAS;
     ctx.fillStyle = INK;
     ctx.strokeText(nodeLabel(d), x, y);
     ctx.fillText(nodeLabel(d), x, y);
